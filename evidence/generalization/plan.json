@@ -1,0 +1,296 @@
+{
+  "seed": 32122026,
+  "strategy": "policy",
+  "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+  "script_sha256": "385e5aa7b60eb270280e1b8a85d791797f42a9703f0949e30b1d9e0b0055a745",
+  "frozen_sources_sha256": "33dfa4c83acf9fcf330ed4cee516f78ad45319b0489ec9ccdcb9af593d98ec98",
+  "benchmark_sha256": "dae51ae577bc07bf17d4b4510a57664c3ffe56749f39f5d9510c795e589b408b",
+  "plan": [
+    {
+      "id": "G020",
+      "preference": "arrival",
+      "request": "Choose the lowest arrival time on the clock.",
+      "expected": "Dune",
+      "walk": 200,
+      "budget": 14,
+      "outages": [
+        [
+          "Ash",
+          12,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "G040",
+      "preference": "arrival",
+      "request": "I care more about getting there early than how far I have to walk.",
+      "expected": "Ash",
+      "walk": 200,
+      "budget": 14,
+      "outages": [
+        [
+          "Cove",
+          13,
+          21
+        ],
+        [
+          "Bell",
+          12,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "G050",
+      "preference": "arrival",
+      "request": "Sort by time of arrival at Pier and take the first one.",
+      "expected": "Ash",
+      "walk": 200,
+      "budget": 14,
+      "outages": [
+        [
+          "Dune",
+          15,
+          19
+        ]
+      ]
+    },
+    {
+      "id": "G012",
+      "preference": "buffer",
+      "request": "Which transfer gives me the biggest cushion before the train leaves?",
+      "expected": "Cove",
+      "walk": 200,
+      "budget": 14,
+      "outages": [
+        [
+          "Cove",
+          12,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "G021",
+      "preference": "walking",
+      "request": "I want to cover the fewest meters while changing trains.",
+      "expected": "Bell",
+      "walk": 200,
+      "budget": 14,
+      "outages": [
+        [
+          "Ash",
+          12,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "G041",
+      "preference": "walking",
+      "request": "A later arrival is fine if it saves me the most steps.",
+      "expected": "Bell",
+      "walk": 200,
+      "budget": 14,
+      "outages": [
+        [
+          "Cove",
+          13,
+          21
+        ],
+        [
+          "Bell",
+          12,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "G042",
+      "preference": "buffer",
+      "request": "An early arrival matters less to me than having plenty of time to board.",
+      "expected": "Dune",
+      "walk": 200,
+      "budget": 14,
+      "outages": [
+        [
+          "Cove",
+          13,
+          21
+        ],
+        [
+          "Bell",
+          12,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "G051",
+      "preference": "walking",
+      "request": "Rank the options by walking distance, smallest first.",
+      "expected": "Bell",
+      "walk": 200,
+      "budget": 14,
+      "outages": [
+        [
+          "Dune",
+          15,
+          19
+        ]
+      ]
+    },
+    {
+      "id": "G011",
+      "preference": "walking",
+      "request": "Please cut the distance between platforms to a minimum.",
+      "expected": "Bell",
+      "walk": 200,
+      "budget": 14,
+      "outages": [
+        [
+          "Cove",
+          12,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "G032",
+      "preference": "buffer",
+      "request": "I'm nervous about missing the connection. Give me the most time in reserve.",
+      "expected": "Cove",
+      "walk": 200,
+      "budget": 14,
+      "outages": [
+        [
+          "Bell",
+          11,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "G022",
+      "preference": "buffer",
+      "request": "Give me the longest gap between finishing the transfer and departure.",
+      "expected": "Cove",
+      "walk": 200,
+      "budget": 14,
+      "outages": [
+        [
+          "Ash",
+          12,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "G052",
+      "preference": "buffer",
+      "request": "Select the connection with the greatest number of spare minutes.",
+      "expected": "Cove",
+      "walk": 200,
+      "budget": 14,
+      "outages": [
+        [
+          "Dune",
+          15,
+          19
+        ]
+      ]
+    },
+    {
+      "id": "G031",
+      "preference": "walking",
+      "request": "I am carrying a suitcase, so keep the route on foot as short as you can.",
+      "expected": "Dune",
+      "walk": 200,
+      "budget": 14,
+      "outages": [
+        [
+          "Bell",
+          11,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "G030",
+      "preference": "arrival",
+      "request": "I have an appointment at the pier. Pick whichever gets there first.",
+      "expected": "Ash",
+      "walk": 200,
+      "budget": 14,
+      "outages": [
+        [
+          "Bell",
+          11,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "G061",
+      "preference": "walking",
+      "request": "Where would I have the shortest trek to the connecting train?",
+      "expected": "Bell",
+      "walk": 150,
+      "budget": 14,
+      "outages": [
+        [
+          "Cove",
+          13,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "G010",
+      "preference": "arrival",
+      "request": "My only goal is to set foot on the pier before the other trains get there.",
+      "expected": "Ash",
+      "walk": 200,
+      "budget": 14,
+      "outages": [
+        [
+          "Cove",
+          12,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "G060",
+      "preference": "arrival",
+      "request": "Which train puts me at my destination in the least time?",
+      "expected": "Dune",
+      "walk": 150,
+      "budget": 14,
+      "outages": [
+        [
+          "Cove",
+          13,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "G062",
+      "preference": "buffer",
+      "request": "Which stop gives me the most leeway if I am slow to board?",
+      "expected": "Cove",
+      "walk": 150,
+      "budget": 14,
+      "outages": [
+        [
+          "Cove",
+          13,
+          16
+        ]
+      ]
+    }
+  ],
+  "frozen_utc": "2026-12-19T21:53:41.502406+00:00"
+}

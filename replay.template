@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Minute Margin · Transfer lab</title>
+<style>
+:root{--ink:#132f35;--muted:#4a6569;--paper:#f4f4ee;--white:#fff;--sea:#00695c;--green:#b1f2cf;--amber:#ffc275;--red:#96371d;--line:#d6dfdc;--mono:'Cascadia Mono',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 'Segoe UI',system-ui,sans-serif}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.14;letter-spacing:-.035em}
+button,select{font:inherit;font-weight:600;color:inherit;background:white;border:1px solid #afbfba;border-radius:8px;padding:10px 13px;cursor:pointer}
+button:hover,select:hover{background:#edf8f3}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #aa470c;outline-offset:3px}
+a{color:var(--sea);font-weight:650}small{color:var(--muted);font-size:14px}
+.wrap{width:min(1190px,94%);margin:auto}
+.top,.row,.controls,.legend,.nav,.pills,.choices{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.between{justify-content:space-between}
+header{background:var(--ink);color:white}
+.top{padding:14px 0;font-weight:600;justify-content:space-between}
+.brand{font-size:22px;letter-spacing:-.7px;display:flex;align-items:center;gap:10px}
+.top a{color:var(--green)}.top .label{color:#cae7dc}
+.label{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.controls{margin:20px 0 24px}.controls select{max-width:100%;margin-left:auto}
+.controls button,select{font-size:14px}
+.controls button[aria-pressed=true]{border-color:var(--sea);color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
+h1{font-size:clamp(26px,3.1vw,39px);margin:6px 0 9px;max-width:940px}
+.nav{margin:22px 0 14px;gap:10px;display:grid;grid-template-columns:repeat(3,1fr)}
+.nav button{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:13px 16px}
+.nav button span{font-size:14px;font-weight:500}
+.nav button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.nav button[aria-pressed=true] span{color:var(--green)}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--white);padding:22px;min-width:0}
+h2{font-size:24px}h3{font-size:19px}
+.legend{font-size:13px;color:var(--muted);margin-top:16px;gap:12px}
+.legend i{display:inline-block;vertical-align:middle;width:14px;height:10px;border-radius:2px;margin-right:4px}
+.walk{background:#90adc0}.wait{background:#ffd397}.lift{background:#007364}.board{background:#18393f}.spare{background:#9ee5b8}.closed{background:repeating-linear-gradient(-45deg,#b74522 0 3px,#ffe1c6 3px 6px)}
+.line,.axis{display:grid;grid-template-columns:88px minmax(0,1fr) 94px;gap:8px;align-items:center}
+.line{border-top:1px solid #e7eeeb;padding:11px 5px;min-height:62px}.axis{padding:20px 5px 5px}
+.line b{display:block}.line small{display:block;font-size:12px}
+.line .detail{text-align:right;font-size:14px}
+.line.active{background:#e0f7ed;border-radius:6px;border-color:transparent}
+.line.active b{color:var(--sea)}.problem{color:var(--red)}
+.timeline{position:relative;height:30px;background:repeating-linear-gradient(to right,#dce6e6 0 1px,transparent 1px 25%)}
+.track{position:absolute;top:12px;height:15px;border-radius:2px}.track.closed{height:7px;top:2px}
+.axis div{position:relative;font:12px var(--mono);color:var(--muted);height:16px}.axis span{position:absolute;transform:translateX(-50%)}
+.verdict{padding:14px 16px;border-radius:9px;background:#e1f5ea;margin-top:14px}
+.verdict.miss{background:#fff0dc}.verdict p{font-size:15px;margin-top:6px}
+.metrics{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;margin:16px 0;display:grid;grid-template-columns:1fr 1fr 1fr}
+.metrics strong{font-size:25px;letter-spacing:-.045em;display:block;line-height:1.15}
+.step{display:grid;grid-template-columns:10px 1fr auto;gap:9px;align-items:center;margin:14px 0 9px}
+.dot{width:9px;height:9px;background:#228477;border-radius:50%}.dot.ai{background:#de8111}
+.step b{font:600 14px var(--mono);display:block;overflow-wrap:anywhere}
+.step small{display:block;font-size:13px}.step>span{font:14px var(--mono)}
+.bar{height:5px;background:#edf1ef;margin-top:5px;border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;min-width:1px;background:var(--sea)}.ai+.txt .bar i{background:#e5993e}
+.summary{color:var(--muted);font-size:14px;margin-top:18px}
+summary{cursor:pointer;font-weight:600;color:var(--sea);margin-top:16px;font-size:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.4 var(--mono);background:#f6f8f7;padding:8px}
+.choices{margin:16px 0}.choices>div{flex:1;min-width:205px}.choices button{font-size:14px}.choices button[aria-pressed=true]{background:var(--green);border-color:var(--sea)}
+#manual{width:100%;font-weight:500}
+#study{margin:16px 0 36px}
+.table{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);text-align:right;padding:10px 12px}
+th{font-size:14px;color:var(--muted)}td:first-child,th:first-child{text-align:left;padding-left:6px}
+tbody tr:last-child{font-weight:650;background:#e1f5ea}
+#study p{max-width:970px;margin-top:12px}
+footer{color:var(--muted);font-size:14px;padding-bottom:30px}
+@media(max-width:950px){.grid{grid-template-columns:1fr}.nav button{display:grid;align-content:center}.controls select{margin-left:0}.top .label{font-size:11px}}
+@media(max-width:600px){.wrap{width:94%}.panel{padding:15px}.controls{gap:6px}.controls button{font-size:13px;padding:8px}.nav{gap:5px}.nav button{font-size:14px;padding:9px 7px}.nav button span{font-size:12px}.line,.axis{grid-template-columns:57px 1fr 74px;gap:4px}.line .detail{font-size:12px}.line small{font-size:11px}.axis div{font-size:10px}.metrics strong{font-size:21px}.legend{gap:8px}.choices{gap:6px}.choices button{padding:9px}.top{gap:6px}.top a{font-size:14px}.top .label{order:3;width:100%}.step b{font-size:13px}.step>span{font-size:12px}h2{font-size:21px}}
+@media print{.controls,.choices,details{display:none}*{print-color-adjust:exact}}
+</style>
+<header><div class="wrap top">
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#b1f2cf"/><path d="M9 25V11l-4 4m4-4 4 4m10-8v14l4-4m-4 4-4-4" stroke="#132f35" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Minute Margin</div>
+<div class="label">Synthetic transit · Offline SDK replay</div><a href="#study">View benchmark ↓</a>
+</div></header>
+<main class="wrap">
+<div class="controls" id="controls"><button data-id="P03/1">Lost buffer</button><button data-id="T070/1">No route</button><button data-id="T011/1">Wrong intent</button><button data-id="T051/1">Lucky match</button><select id="case" aria-label="Choose case and repetition"></select></div>
+<div id="scenario"></div>
+<nav class="nav" id="methods" aria-label="Agent strategy"></nav>
+<section class="grid">
+<article class="panel">
+<div class="row between"><h2>Transfer windows</h2><small>08:00 hour · minutes</small></div>
+<div class="legend"><span><i class="walk"></i>Walk</span><span><i class="wait"></i>Wait</span><span><i class="lift"></i>Lift</span><span><i class="board"></i>Board</span><span><i class="spare"></i>Spare</span><span><i class="closed"></i>Outage</span></div>
+<div id="map"></div><div id="verdict" aria-live="polite"></div>
+</article>
+<article class="panel"><div class="row between"><h2>Recorded spans</h2><span id="id" class="label"></span></div><div id="trace"></div></article>
+</section>
+<section class="panel choices" id="override">
+<div><h3>Correct the preference</h3><small>Manual preview · excluded from scores</small></div>
+<button data-p="arrival">Earliest</button><button data-p="walking">Least walking</button><button data-p="buffer">Most spare time</button>
+<p id="manual" aria-live="polite"></p>
+</section>
+<section class="panel" id="study"></section>
+<section class="panel" id="followup" style="margin-bottom:28px"></section>
+<footer>Fictional stations and outages. Never use for travel. This is an independent viewer of locally intercepted Sentry Python SDK spans. No data was sent to Sentry. The case text, decisions and timetable come from a separate synthetic ledger.</footer>
+</main>
+<script>
+const D=/*DATA*/;
+const el=id=>document.getElementById(id), keys=Object.keys(D).filter(x=>x.includes('/'));
+const labels={probe:'1 · Probe',join:'2 · Join',policy:'3 · Policy'}, priorities={arrival:'earliest arrival',walking:'least walking',buffer:'most spare time'};
+const secs=ms=>ms<1?ms.toFixed(2)+' ms':ms<1000?ms.toFixed(1)+' ms':(ms/1000).toFixed(2)+' s';
+const at=m=>'08:'+String(m).padStart(2,'0');
+let selected='P03/1',method='policy';
+el('case').innerHTML=keys.map(k=>'<option value="'+k+'">'+D[k].key+' · '+D[k].label+' · '+priorities[D[k].priority]+(k.startsWith('T')?' · pass '+k.slice(-1):'')+'</option>').join('');
+function pick(k){selected=k;if(!D[k][method])method='policy';draw()}
+el('case').onchange=e=>pick(e.target.value);
+document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{method='policy';pick(b.dataset.id)});
+function block(cls,start,end){
+ let a=Math.max(start,8),b=Math.min(end,24);
+ return b<=a?'':'<i class="track '+cls+'" style="left:'+((a-8)*6.25)+'%;width:'+((b-a)*6.25)+'%"></i>'
+}
+function station(c,r,d){
+ const closed=c.outages.filter(o=>o[0]===r.hub);
+ const ok=r.reason==='open', excluded=['walk','budget'].includes(r.reason);
+ let title=ok?r.spare+' min spare':{miss:'Misses train',walk:'Over walk',budget:'Over time'}[r.reason];
+ let bands=closed.map(o=>block('closed',o[1],o[2])).join('');
+ if(!excluded){
+    bands+=block('walk',r.inbound,r.ready)+block('wait',r.ready,Math.min(r.lift_at,r.departure));
+    if(ok)bands+=block('lift',r.lift_at,r.lift_at+2)+block('board',r.lift_at+2,r.lift_at+3)+block('spare',r.lift_at+3,r.departure);
+ }
+ const alt=closed.map(o=>'Closed '+at(o[1])+' to '+at(o[2])).join(', ')||'No outages';
+ return '<div class="line '+(r.hub===d.answer?'active':'')+'"><div><b>'+r.hub+'</b><small>'+r.metres+' m</small></div><div class="timeline" role="img" title="'+alt+'" aria-label="'+alt+'. Transfer '+at(r.inbound)+' to '+at(r.departure)+'">'+bands+'</div><div class="detail '+(ok?'':'problem')+'"><b>'+title+'</b><small>'+(ok?'Pier '+at(r.finish):'Dep '+at(r.departure))+'</small></div></div>'
+}
+function trace(d){
+ el('id').textContent=d.trace.slice(0,8)+'…';
+ let content='<div class="metrics"><div><strong>'+secs(d.ms)+'</strong><small>Agent</small></div><div><strong>'+d.inputs+' + '+d.outputs+'</strong><small>In + out tokens</small></div><div><strong>'+d.tools+'</strong><small>Tool calls</small></div></div><b>invoke_agent MinuteMargin</b>';
+ let index=0;
+ for(const s of d.steps){
+   let a=s.attrs,chat=s.name.startsWith('chat '),note=[];
+   if(chat)note.push((a['gen_ai.usage.input_tokens']+a['gen_ai.usage.output_tokens'])+' tokens','ledger choice · '+d.arguments[index++]);
+   else {
+    if('margin.candidates' in a)note.push(a['margin.candidates']+(a['margin.candidates']===1?' candidate':' candidates'));
+    if(a['margin.outcome'])note.push(a['margin.outcome']);
+    if(a['margin.wait_min'])note.push(a['margin.wait_min']+' min wait');
+   }
+   content+='<div class="step"><i class="dot '+(chat?'ai':'')+'"></i><div class="txt"><b>'+(chat?'chat · Qwen 1.5B':s.name.split(' ')[1])+'</b><small>'+note.join(' · ')+'</small><div class="bar"><i style="width:'+Math.min(100,s.ms/d.ms*100)+'%"></i></div></div><span>'+secs(s.ms)+'</span></div>'
+ }
+ content+='<p class="summary">'+({probe:'Ask the model to pick a hub. Inspect its lift and retry only if necessary.',join:'Check all lift windows first. Let the model pick a hub from the updated table.',policy:'Check all lift windows first. If there is a choice, the model names a priority and the tool ranks routes.'})[method]+'</p>';
+ content+='<p class="summary">Timings and usage come from Sentry SDK spans. Model choices come from the separate synthetic ledger.</p>';
+ content+='<details><summary>Trace ID and SDK attributes</summary><pre>'+d.trace+'\n'+JSON.stringify({agent:d.root,children:d.steps},null,2)+'</pre></details>';
+ el('trace').innerHTML=content;
+}
+function manual(priority){
+ const c=D[selected],r=c.routes.find(r=>r.hub===c.override[priority]);
+ document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===priority)));
+ el('manual').textContent=r?'Manual choice · '+priorities[priority]+' → '+r.hub+' · '+r.metres+' m · '+r.spare+' min spare · Pier '+at(r.finish)+'. The recorded answer above stays unchanged.':'Changing priority cannot restore a connection within these limits.';
+}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>manual(b.dataset.p));
+function draw(){
+ const c=D[selected],d=c[method],r=c.routes.find(r=>r.hub===d.answer),arg=d.arguments[0];
+ el('case').value=selected;
+ document.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===selected)));
+ el('scenario').innerHTML='<div class="label">'+c.key+' / '+c.label+' · Salt to Pier</div><h1>“'+c.request+'”</h1><p>Walk up to <b>'+c.walk+' m</b> · Transfer within <b>'+c.minutes+' min</b> · Allow 2 min in the lift and 1 min to board.</p>';
+ el('methods').innerHTML=Object.entries(labels).filter(([m])=>c[m]).map(([m,label])=>'<button data-method="'+m+'" aria-pressed="'+(m===method)+'">'+(c.key.startsWith("G")?"Policy only":label)+'<span>'+(c[m].answer||'No route')+' · '+secs(c[m].ms)+'</span></button>').join('');
+ el('methods').style.gridTemplateColumns=c.key.startsWith('G')?'1fr':'';
+ document.querySelectorAll('[data-method]').forEach(b=>b.onclick=()=>{method=b.dataset.method;draw()});
+ el('map').innerHTML='<div class="axis"><small>Hub</small><div>'+[8,12,16,20,24].map(x=>'<span style="left:'+((x-8)*6.25)+'%">:'+x.toString().padStart(2,'0')+'</span>').join('')+'</div><small style="text-align:right">Outcome</small></div>'+c.routes.map(route=>station(c,route,d)).join('');
+ const wrongIntent=method==='policy'&&arg&&arg!==c.priority;
+ let title=!r?'No feasible transfer':r.hub+' · '+r.spare+' min spare'+(!d.correct?' · Better fit at '+d.optimal:wrongIntent?' · Lucky match':' · Matches reference');
+ let message=r?'Arrive '+at(r.inbound)+', walk '+r.metres+' m, take the lift '+at(r.lift_at)+'–'+at(r.lift_at+2)+', depart '+at(r.departure)+'.':'Every hub violates a limit or misses its connection. '+(d.calls?'The agent checked until no option remained.':'The agent stopped before calling the model.');
+ if(c.key==='P03')message+=' A closure at Cove from 08:13 to 08:20 overlaps the planned 08:12–08:14 ride. Waiting uses all 8 spare minutes.';
+ if(method==='policy'&&arg)message+=' The model read “'+priorities[arg]+'”'+(wrongIntent?' but the fixture asks for '+priorities[c.priority]+'.':'.');
+ el('verdict').innerHTML='<div class="verdict '+(!d.correct||wrongIntent?'miss':'')+'"><h3>'+title+'</h3><p>'+message+'</p></div><details><summary>Station times and outage intervals</summary>'+c.routes.map(r=>'<p>'+r.hub+' · '+at(r.inbound)+' → '+at(r.departure)+' · '+(c.outages.filter(o=>o[0]===r.hub).map(o=>'closed '+at(o[1])+'–'+at(o[2])).join(', ')||'no outage')+'</p>').join('')+'</details>';
+ trace(d);
+ document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed','false'));
+ el('manual').textContent=(method==='policy'&&arg?'Model priority · '+priorities[arg]+'. ':'')+'Choose a priority to recalculate from the timetable without another model call.'
+}
+const summary=D.summary;
+function benchmark(){
+ const s=summary.all, a=s.probe,b=s.policy;
+ const tries=keys.filter(k=>k.endsWith('/1')&&k.startsWith('T')).map(k=>D[k].policy).filter(d=>d.calls);
+ const missed=tries.filter(d=>d.arguments[0]!==d.priority);
+ el('study').innerHTML='<div class="label">24 synthetic trips × 3 strategies × 2 passes</div><h2 style="margin-top:6px">What the SDK captured</h2><div class="table"><table><thead><tr><th>Method</th><th>Optimum, pass 1</th><th>Model calls</th><th>Tool calls</th><th>Tokens</th><th>Median</th><th>p95</th></tr></thead><tbody>'+Object.keys(labels).map(m=>'<tr><td>'+labels[m]+'</td><td>'+summary.first[m].matches+' / 24</td><td>'+s[m].calls+'</td><td>'+s[m].tools+'</td><td>'+s[m].tokens+'</td><td>'+secs(s[m].p50_ms)+'</td><td>'+secs(s[m].p95_ms)+'</td></tr>').join('')+'</tbody></table></div>'+
+ '<p><b>'+((1-b.tokens/a.tokens)*100).toFixed(1)+'% fewer tokens.</b> Probe used '+a.retry_tokens+' tokens on second and later calls. Policy made at most one call. Calls, tokens and time use both passes. Pilot cases are separate. Local model API fees were $0. Hardware and energy are unpriced.</p>'+
+ '<p><b>What accuracy hides.</b> On pass one, Policy misread '+missed.length+' of '+tries.length+' preferences that required inference. In '+missed.filter(d=>d.correct).length+' cases the route still matched. Select “Lucky match” above to inspect one.</p>'+
+ '<p><small>Each chat starts a fresh local llama.cpp process on one CPU thread. Times include startup. The second pass reversed the run order. '+summary.changed_arguments.length+' argument sequences changed across passes. p95 uses nearest rank. These observations describe this fixture set only.</small></p>';
+}
+function followup(){
+ const f=D.followup;
+ const failed=f.filter(item=>!item.intent_ok);
+ el('followup').innerHTML='<div class="label">Separate follow-up · 18 new requests · Policy only</div><h2 style="margin-top:6px">When a wrong preference always changes the route</h2>'+
+ '<p style="margin:14px 0">Each priority has a different best hub. The agent matched '+f.filter(item=>item.intent_ok).length+'/18 intents and '+f.filter(item=>item.route_ok).length+'/18 routes. With these timetables, a lucky match is impossible by design. These trips are excluded from the benchmark.</p>'+
+ '<div class="metrics">'+Object.keys(priorities).map(p=>'<div><strong>'+f.filter(item=>item.expected===p&&item.intent_ok).length+' / 6</strong><small>'+priorities[p]+'</small></div>').join('')+
+ '</div><h3>Inspect the four missed walking requests</h3><div style="display:grid;gap:8px;margin-top:14px">'+failed.map(item=>'<button style="text-align:left" data-g="'+item.id+'">'+item.id+' · '+item.request+'<br><small>Model chose '+item.selected+' · Minimum walk at '+item.target+'</small></button>').join('')+'</div>';
+ document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{pick(b.dataset.g+'/1');el('case').focus();window.scrollTo(0,0)});
+}
+benchmark();followup();draw()
+</script>
+</html>
